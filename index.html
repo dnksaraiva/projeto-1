@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Análise Competitiva - Oportunidade para Player 1</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Slate & Amber -->
+    <!-- Application Structure Plan: A single-page storytelling dashboard. The user scrolls through a narrative that first builds up Player 1's success (Organic Keywords), then introduces a problem (stagnant Organic Traffic), reveals the competitive threat (Adwords Traffic), connects it to the business problem (Revenue Loss), and finally presents the solution (Macfor's proposal). This narrative structure is more persuasive than a simple data dump, guiding the client through a logical and emotional journey that leads to the desired conclusion: they need help. Navigation is primarily scroll-based, with interactive buttons to switch chart views (Absolute vs. Proportional) to deepen the analysis at each step. -->
+    <!-- Visualization & Content Choices: 
+        1. Organic Keywords: Goal(Inform/Praise) -> Viz(Line Chart) -> Interaction(Toggle to Proportional Bar Chart) -> Justification(Line chart shows growth trend effectively; proportional view establishes market leadership).
+        2. Organic Traffic: Goal(Compare/Problem Intro) -> Viz(Line Chart) -> Interaction(Toggle to Proportional Bar Chart) -> Justification(Line chart highlights stagnation and competitor's lead; proportional view shows market share loss).
+        3. Adwords Traffic: Goal(Compare/Reveal Threat) -> Viz(Stacked Bar Chart) -> Interaction(Toggle to Absolute Line Chart) -> Justification(Stacked bar immediately shows Player 1's near-zero market share, which is the key insight; line chart provides trend context).
+        4. Revenue Hypothesis: Goal(Organize/Synthesize) -> Viz(HTML/CSS Diagram) -> Interaction(None) -> Justification(A simple visual flow connects the previously shown data points to the ultimate business impact, making the argument tangible).
+        5. Solution: Goal(Inform/Propose) -> Viz(Icon-based List) -> Interaction(None) -> Justification(Clean, scannable presentation of Macfor's value proposition).
+        Library: Chart.js for all charts due to its simplicity, performance on canvas, and customization options. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc; /* slate-50 */
+            color: #334155; /* slate-700 */
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 400px;
+            max-height: 50vh;
+        }
+        .kpi-card {
+            background-color: white;
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .kpi-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+        }
+        .btn-primary {
+            background-color: #f59e0b; /* amber-500 */
+            color: white;
+            font-weight: 600;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            transition: background-color 0.2s;
+        }
+        .btn-primary:hover {
+            background-color: #d97706; /* amber-600 */
+        }
+        .btn-secondary {
+            background-color: #e2e8f0; /* slate-200 */
+            color: #475569; /* slate-600 */
+            font-weight: 600;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            transition: background-color 0.2s;
+        }
+        .btn-secondary.active {
+            background-color: #475569; /* slate-600 */
+            color: white;
+        }
+        .section-title {
+            font-size: 2.25rem;
+            font-weight: 700;
+            color: #1e293b; /* slate-800 */
+            margin-bottom: 1rem;
+        }
+        .section-subtitle {
+            font-size: 1.125rem;
+            color: #64748b; /* slate-500 */
+            max-width: 48rem;
+            margin: 0 auto 2.5rem auto;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <header class="bg-white shadow-sm sticky top-0 z-10">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="text-2xl font-bold text-slate-800">
+                <span class="text-amber-500">macfor</span> | Análise Competitiva
+            </div>
+            <nav class="hidden md:flex space-x-8">
+                <a href="#section-keywords" class="text-slate-600 hover:text-amber-500 transition">Palavras-chave</a>
+                <a href="#section-traffic" class="text-slate-600 hover:text-amber-500 transition">Tráfego</a>
+                <a href="#section-adwords" class="text-slate-600 hover:text-amber-500 transition">Adwords</a>
+                <a href="#section-solution" class="text-slate-600 hover:text-amber-500 transition">Nossa Solução</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-6 py-12">
+        
+        <section id="section-intro" class="text-center mb-20">
+            <h1 class="text-4xl md:text-5xl font-bold text-slate-800 mb-4">A Realidade do Mercado Digital</h1>
+            <p class="text-lg text-slate-600 max-w-3xl mx-auto">Uma análise aprofundada do cenário competitivo para o <span class="font-semibold text-amber-500">Player 1</span>, revelando oportunidades ocultas e o caminho para a liderança de mercado.</p>
+        </section>
+
+        <section id="section-keywords" class="text-center py-16">
+            <h2 class="section-title">1. O Ponto de Partida: Liderança em SEO</h2>
+            <p class="section-subtitle">Player 1, sua estratégia de base funcionou. Você construiu uma fundação sólida e hoje é líder em volume de palavras-chave orgânicas, superando seus principais concorrentes.</p>
+            
+            <div class="flex justify-center space-x-4 mb-8">
+                <button onclick="updateChart('keywordsChart', 'line')" class="btn-secondary active" id="keywords-line-btn">Tendência</button>
+                <button onclick="updateChart('keywordsChart', 'bar')" class="btn-secondary" id="keywords-bar-btn">Proporção</button>
+            </div>
+
+            <div class="kpi-card">
+                <div class="chart-container">
+                    <canvas id="keywordsChart"></canvas>
+                </div>
+            </div>
+            <p class="mt-6 text-slate-600 italic">Análise: O crescimento consistente no final do ano mostra o sucesso da sua estratégia de SEO de base. Mas será que essa liderança se traduz em visitas?</p>
+        </section>
+
+        <section id="section-traffic" class="text-center py-16 bg-white rounded-2xl my-16">
+            <h2 class="section-title">2. O Ponto Cego: Tráfego Estagnado</h2>
+            <p class="section-subtitle">Apesar da liderança em palavras-chave, seu tráfego orgânico não acompanhou o ritmo. O Player 2, mesmo com menos palavras-chave, atrai mais visitantes, dominando a audiência do setor.</p>
+            
+            <div class="flex justify-center space-x-4 mb-8">
+                <button onclick="updateChart('trafficChart', 'line')" class="btn-secondary active" id="traffic-line-btn">Tendência</button>
+                <button onclick="updateChart('trafficChart', 'bar')" class="btn-secondary" id="traffic-bar-btn">Proporção</button>
+            </div>
+
+            <div class="kpi-card">
+                <div class="chart-container">
+                    <canvas id="trafficChart"></canvas>
+                </div>
+            </div>
+            <p class="mt-6 text-slate-600 italic">Análise: Ter a palavra-chave não é suficiente. É preciso otimizar o conteúdo para converter essa posição em audiência real e qualificada.</p>
+        </section>
+
+        <section id="section-adwords" class="text-center py-16">
+            <h2 class="section-title">3. A Batalha Onde Você Não Está</h2>
+            <p class="section-subtitle">Enquanto a disputa orgânica acontece, seus concorrentes investem pesado em tráfego pago. Sua participação no Adwords é mínima, deixando um campo aberto para eles capturarem clientes prontos para comprar.</p>
+            
+            <div class="flex justify-center space-x-4 mb-8">
+                <button onclick="updateChart('adwordsChart', 'bar')" class="btn-secondary active" id="adwords-bar-btn">Proporção</button>
+                <button onclick="updateChart('adwordsChart', 'line')" class="btn-secondary" id="adwords-line-btn">Tendência</button>
+            </div>
+
+            <div class="kpi-card">
+                <div class="chart-container">
+                    <canvas id="adwordsChart"></canvas>
+                </div>
+            </div>
+            <p class="mt-6 text-slate-600 italic">Análise: O tráfego pago não é um custo, é um investimento estratégico. Seus concorrentes entendem isso e estão colhendo os frutos.</p>
+        </section>
+        
+        <section id="section-revenue" class="text-center py-16 bg-white rounded-2xl my-16">
+            <h2 class="section-title">Conectando os Pontos: O Impacto no Faturamento</h2>
+            <p class="section-subtitle">Avaliamos o mercado e nossa hipótese é clara: a estagnação no tráfego e a ausência em mídia paga abriram portas para a concorrência, impactando diretamente seu resultado final.</p>
+            <div class="max-w-4xl mx-auto grid md:grid-cols-3 gap-8 text-left">
+                <div class="kpi-card p-6">
+                    <h3 class="font-bold text-lg text-slate-800 mb-2">Estagnação Orgânica</h3>
+                    <p class="text-slate-600">Menos visitantes qualificados chegando ao seu site de forma orgânica.</p>
+                </div>
+                <div class="flex items-center justify-center text-4xl text-amber-500 font-bold">+</div>
+                <div class="kpi-card p-6">
+                    <h3 class="font-bold text-lg text-slate-800 mb-2">Ausência em Mídia Paga</h3>
+                    <p class="text-slate-600">Concorrentes capturam clientes com alta intenção de compra sem competição.</p>
+                </div>
+            </div>
+             <div class="flex items-center justify-center text-6xl text-slate-400 my-8">↓</div>
+             <div class="kpi-card p-8 max-w-md mx-auto bg-amber-50 border border-amber-200">
+                <h3 class="font-bold text-xl text-amber-800 mb-2">Resultado: Queda no Faturamento</h3>
+                <p class="text-amber-700">A perda de market share digital se reflete diretamente nas vendas e na saúde do negócio.</p>
+            </div>
+        </section>
+
+        <section id="section-solution" class="text-center py-16">
+            <h2 class="section-title">Nossa Solução: Dados + Criatividade</h2>
+            <p class="section-subtitle">A Macfor é a parceira estratégica que você precisa para transformar dados em resultados. Nossa abordagem integrada visa não apenas recuperar o terreno perdido, mas posicioná-lo como o líder indiscutível do seu mercado.</p>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 max-w-6xl mx-auto">
+                <div class="kpi-card text-center">
+                    <div class="text-4xl text-amber-500 mb-4">🎯</div>
+                    <h3 class="font-bold text-lg mb-2">Otimização de SEO</h3>
+                    <p class="text-slate-600">Vamos transformar suas palavras-chave em tráfego real e qualificado, focando em conversão.</p>
+                </div>
+                <div class="kpi-card text-center">
+                    <div class="text-4xl text-amber-500 mb-4">🚀</div>
+                    <h3 class="font-bold text-lg mb-2">Estratégia de Tráfego Pago</h3>
+                    <p class="text-slate-600">Criaremos campanhas de Adwords eficientes para capturar demanda e gerar vendas imediatas.</p>
+                </div>
+                <div class="kpi-card text-center">
+                    <div class="text-4xl text-amber-500 mb-4">📊</div>
+                    <h3 class="font-bold text-lg mb-2">Inteligência de Mercado</h3>
+                    <p class="text-slate-600">Monitoramento constante da concorrência para manter sua estratégia sempre um passo à frente.</p>
+                </div>
+                <div class="kpi-card text-center">
+                    <div class="text-4xl text-amber-500 mb-4">📈</div>
+                    <h3 class="font-bold text-lg mb-2">Foco em ROI</h3>
+                    <p class="text-slate-600">Cada ação, cada centavo investido, será medido e otimizado para maximizar seu retorno.</p>
+                </div>
+            </div>
+            <div class="mt-12">
+                <a href="#" class="btn-primary text-lg px-8 py-3">Vamos conversar sobre o futuro do seu negócio?</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-slate-800 text-white mt-16">
+        <div class="container mx-auto px-6 py-8 text-center">
+            <p>&copy; 2024 Macfor. Análise de Dados para Decisões Inteligentes.</p>
+        </div>
+    </footer>
+
+    <script>
+        const data = {
+            labels: ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'],
+            organic_keywords: {
+                p1: [297006, 301549, 311537, 322357, 306559, 306676, 321485, 310910, 318850, 385448, 398337, 436570],
+                p2: [46201, 47386, 45147, 51182, 46518, 46371, 50755, 46652, 45758, 52838, 56361, 60119],
+                p3: [13444, 14674, 11202, 13711, 13470, 18390, 24945, 20259, 19453, 27894, 30064, 28427],
+            },
+            organic_traffic: {
+                p1: [1963390, 1915432, 1874802, 2350326, 1766835, 1868870, 1971145, 1936097, 1843074, 1595410, 1909547, 1514542],
+                p2: [2110775, 1989522, 2119583, 2188996, 2166876, 2140211, 1992569, 1946202, 1911909, 1802598, 1798531, 1634735],
+                p3: [1058912, 999740, 980637, 1070548, 939999, 956924, 886271, 1041533, 897193, 960065, 853327, 839883],
+            },
+            adwords_traffic: {
+                p1: [14094, 2709, 10114, 8691, 2089, 22666, 39048, 17145, 11123, 17460, 23710, 20580],
+                p2: [103573, 81677, 67734, 60244, 52209, 460937, 760959, 213608, 216452, 181614, 276242, 303355],
+                p3: [97828, 74506, 103039, 69306, 110080, 75321, 242036, 95925, 36429, 54252, 90497, 305892],
+            }
+        };
+
+        const chartInstances = {};
+
+        const chartConfigs = {
+            keywordsChart: {
+                metric: 'organic_keywords',
+                title: 'Evolução de Palavras-chave Orgânicas',
+            },
+            trafficChart: {
+                metric: 'organic_traffic',
+                title: 'Evolução de Tráfego Orgânico',
+            },
+            adwordsChart: {
+                metric: 'adwords_traffic',
+                title: 'Evolução de Tráfego Adwords',
+            }
+        };
+
+        function getProportionalData(metric) {
+            const proportional = { p1: [], p2: [], p3: [] };
+            for (let i = 0; i < data.labels.length; i++) {
+                const total = data[metric].p1[i] + data[metric].p2[i] + data[metric].p3[i];
+                proportional.p1.push(total > 0 ? (data[metric].p1[i] / total) : 0);
+                proportional.p2.push(total > 0 ? (data[metric].p2[i] / total) : 0);
+                proportional.p3.push(total > 0 ? (data[metric].p3[i] / total) : 0);
+            }
+            return proportional;
+        }
+
+        function createChart(canvasId, type = 'line') {
+            const ctx = document.getElementById(canvasId).getContext('2d');
+            const config = chartConfigs[canvasId];
+            const metric = config.metric;
+            
+            let chartData, chartOptions, chartType;
+
+            const baseDatasets = [
+                { label: 'Player 1', data: data[metric].p1, backgroundColor: 'rgba(245, 158, 11, 0.8)', borderColor: 'rgba(245, 158, 11, 1)', borderWidth: 2, tension: 0.1, fill: false },
+                { label: 'Player 2', data: data[metric].p2, backgroundColor: 'rgba(51, 65, 85, 0.8)', borderColor: 'rgba(51, 65, 85, 1)', borderWidth: 2, tension: 0.1, fill: false },
+                { label: 'Player 3', data: data[metric].p3, backgroundColor: 'rgba(100, 116, 139, 0.8)', borderColor: 'rgba(100, 116, 139, 1)', borderWidth: 2, tension: 0.1, fill: false }
+            ];
+
+            if (type === 'line') {
+                chartType = 'line';
+                chartData = { labels: data.labels, datasets: baseDatasets };
+                chartOptions = {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: { y: { beginAtZero: false } },
+                    plugins: { legend: { position: 'top' }, title: { display: true, text: config.title } }
+                };
+            } else { // bar
+                chartType = 'bar';
+                const proportionalData = getProportionalData(metric);
+                chartData = {
+                    labels: data.labels,
+                    datasets: [
+                        { label: 'Player 1', data: proportionalData.p1, backgroundColor: 'rgba(245, 158, 11, 0.8)' },
+                        { label: 'Player 2', data: proportionalData.p2, backgroundColor: 'rgba(51, 65, 85, 0.8)' },
+                        { label: 'Player 3', data: proportionalData.p3, backgroundColor: 'rgba(100, 116, 139, 0.8)' }
+                    ]
+                };
+                chartOptions = {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: { x: { stacked: true }, y: { stacked: true, ticks: { callback: value => (value * 100).toFixed(0) + '%' } } },
+                    plugins: { legend: { position: 'top' }, title: { display: true, text: `${config.title} (Proporcional)` }, tooltip: { callbacks: { label: (context) => `${context.dataset.label}: ${(context.raw * 100).toFixed(2)}%` } } }
+                };
+            }
+
+            if (chartInstances[canvasId]) {
+                chartInstances[canvasId].destroy();
+            }
+
+            chartInstances[canvasId] = new Chart(ctx, {
+                type: chartType,
+                data: chartData,
+                options: chartOptions
+            });
+        }
+        
+        function updateChart(canvasId, type) {
+            createChart(canvasId, type);
+            const metricName = canvasId.replace('Chart', '');
+            document.getElementById(`${metricName}-line-btn`).classList.toggle('active', type === 'line');
+            document.getElementById(`${metricName}-bar-btn`).classList.toggle('active', type === 'bar');
+        }
+
+        window.onload = () => {
+            createChart('keywordsChart', 'line');
+            createChart('trafficChart', 'line');
+            createChart('adwordsChart', 'bar');
+        };
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+    </script>
+</body>
+</html>
